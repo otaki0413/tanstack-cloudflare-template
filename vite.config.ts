@@ -6,7 +6,7 @@ import { defineConfig, lazyPlugins } from "vite-plus";
 
 export default defineConfig({
   fmt: {
-    ignorePatterns: ["**/routeTree.gen.ts", "worker-configuration.d.ts"],
+    ignorePatterns: ["**/routeTree.gen.ts", ".cloudflare/**"],
     sortImports: {
       groups: [
         ["side_effect"],

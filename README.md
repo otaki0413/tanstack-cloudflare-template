@@ -67,15 +67,13 @@ Test files should import from `vite-plus/test`, not `vitest`. Vitest is provided
 
 ## Bindings, vars, and secrets
 
-Put non-secret values in `vars` in `wrangler.jsonc`. Do not commit secrets: use [Wrangler secrets](https://developers.cloudflare.com/workers/configuration/secrets/) in production and `.dev.vars` locally (gitignored; see `.gitignore`).
+Declare bindings and non-secret vars in `cloudflare.config.ts` (for example `bindings.text()`). Do not commit secrets: use [secrets](https://developers.cloudflare.com/workers/configuration/secrets/) in production (`cf workers secrets update`) and `.dev.vars` locally (gitignored; see `.gitignore`).
 
-After you change `wrangler.jsonc` (bindings, vars, compatibility flags, or similar), regenerate types:
+Types for `env` are generated into `.cloudflare/types/index.d.ts` (gitignored). `vp dev` and `vp build` regenerate them automatically; on a fresh clone, or before `vp check` without a build, run:
 
 ```bash
 vp run cf-typegen
 ```
-
-This updates `worker-configuration.d.ts`. Commit that file so CI can verify it with `vp run cf-typegen --check`.
 
 Access bindings and vars from server-side code:
 
@@ -87,11 +85,15 @@ export function getGreeting() {
 }
 ```
 
-See [Cloudflare bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/) and [environment variables](https://developers.cloudflare.com/workers/wrangler/configuration/#environment-variables).
+See [Cloudflare bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/) and [cf configuration](https://developers.cloudflare.com/cf/projects/cloudflare-config/).
 
 ## Deploy
 
-A Cloudflare account is required. Authenticate with Wrangler as described in [TanStack Start hosting (Cloudflare)](https://tanstack.com/start/latest/docs/framework/react/guide/hosting) and [Wrangler login](https://developers.cloudflare.com/workers/wrangler/commands/general/#login).
+A Cloudflare account is required. Authenticate with the [cf CLI](https://developers.cloudflare.com/cf/get-started/):
+
+```bash
+pnpm exec cf auth login
+```
 
 Then deploy:
 
@@ -109,6 +111,6 @@ src/
   router.tsx      # Router configuration
   styles.css      # Global styles
 .vite-hooks/      # Project-owned Git hooks (pre-commit)
-wrangler.jsonc    # Cloudflare Workers config
+cloudflare.config.ts # Cloudflare Workers config (cf CLI)
 vite.config.ts    # Vite+ config (dev/build/lint/fmt/staged/test)
 ```
