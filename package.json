@@ -4,9 +4,9 @@
   "type": "module",
   "scripts": {
     "build": "vp build",
-    "cf-typegen": "wrangler types",
+    "cf-typegen": "cf workers types",
     "check": "vp check",
-    "deploy": "pnpm run build && wrangler deploy",
+    "deploy": "pnpm run build && cf deploy",
     "dev": "vp dev",
     "fix": "vp check --fix",
     "prepare": "vp config",
@@ -33,8 +33,7 @@
     "tailwindcss": "4.3.4",
     "typescript": "7.0.2",
     "vite": "catalog:",
-    "vite-plus": "catalog:",
-    "wrangler": "4.157.0"
+    "vite-plus": "catalog:"
   },
   "engines": {
     "node": ">=26"
