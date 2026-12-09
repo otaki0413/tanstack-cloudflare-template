@@ -1,3 +1,4 @@
+import * as entrypoint from "@tanstack/react-start/server-entry" with { type: "cf-worker" };
 import { bindings, defineConfig } from "cf/config";
 
 export default defineConfig({
@@ -5,7 +6,7 @@ export default defineConfig({
     name: "tanstack-cloudflare-template",
     compatibilityDate: "2026-11-05",
     compatibilityFlags: ["nodejs_compat"],
-    entrypoint: "@tanstack/react-start/server-entry",
+    entrypoint,
     observability: {
       enabled: true,
     },
