@@ -1,15 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
+import type { Props } from "./index.server";
 
-import { getGreeting } from "@/server/greeting";
-
-export const Route = createFileRoute("/")({
-  loader: () => getGreeting(),
-  component: App,
-});
-
-function App() {
-  const greeting = Route.useLoaderData();
-
+export default function HomePage({ greeting }: Props) {
   return (
     <main className="grid min-h-screen place-items-center">
       <div className="text-center">
