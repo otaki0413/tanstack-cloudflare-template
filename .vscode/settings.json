@@ -1,15 +1,8 @@
 {
-  "files.watcherExclude": {
-    "**/routeTree.gen.ts": true
-  },
-  "search.exclude": {
-    "**/routeTree.gen.ts": true
-  },
   "files.readonlyInclude": {
-    "pnpm-lock.yaml": true,
-    "**/routeTree.gen.ts": true
+    "pnpm-lock.yaml": true
   },
-  "cSpell.ignorePaths": ["pnpm-lock.yaml", "**/routeTree.gen.ts"],
+  "cSpell.ignorePaths": ["pnpm-lock.yaml"],
   "cSpell.words": ["oxfmt", "oxlint", "stylesheet", "tsgolint", "viteplus"],
 
   // oxc

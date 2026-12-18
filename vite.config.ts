@@ -1,12 +1,11 @@
-import { cloudflare } from "@cloudflare/vite-plugin";
 import tailwindcss from "@tailwindcss/vite";
-import { tanstackStart } from "@tanstack/react-start/plugin/vite";
-import viteReact from "@vitejs/plugin-react";
+import { voidReact } from "@void/react/plugin";
 import { defineConfig, lazyPlugins } from "vite-plus";
+import { voidPlugin } from "void";
 
 export default defineConfig({
   fmt: {
-    ignorePatterns: ["**/routeTree.gen.ts", ".cloudflare/**"],
+    ignorePatterns: [".cloudflare/**", ".void/**", ".void-wrangler.jsonc"],
     sortImports: {
       groups: [
         ["side_effect"],
@@ -28,7 +27,6 @@ export default defineConfig({
     },
   },
   lint: {
-    ignorePatterns: ["**/routeTree.gen.ts"],
     plugins: ["react", "react-perf", "import", "jsx-a11y", "promise"],
     options: {
       typeAware: true,
@@ -44,7 +42,8 @@ export default defineConfig({
     },
     overrides: [
       {
-        files: ["src/router.tsx", "*.config.ts"],
+        // Void reads pages, layouts, and config files through their default exports.
+        files: ["pages/**/*.tsx", "*.config.ts", "env.ts"],
         rules: {
           "no-default-export": "off",
         },
@@ -54,19 +53,7 @@ export default defineConfig({
   staged: {
     "*.{js,jsx,ts,tsx,json,css}": "vp check --fix",
   },
-  plugins: lazyPlugins(() =>
-    process.env.VITEST
-      ? [viteReact()]
-      : [
-          cloudflare({ viteEnvironment: { name: "ssr" } }),
-          tailwindcss(),
-          tanstackStart(),
-          viteReact(),
-        ],
-  ),
-  resolve: {
-    tsconfigPaths: true,
-  },
+  plugins: lazyPlugins(() => [tailwindcss(), voidPlugin(), voidReact()]),
   test: {
     passWithNoTests: true,
   },

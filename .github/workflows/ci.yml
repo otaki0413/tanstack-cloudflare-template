@@ -19,7 +19,8 @@ jobs:
           node-version: "26.15.0"
           cache: true
           run-install: true
-      - run: vp run cf-typegen
+      # Install runs `void prepare` (postinstall), which generates the types `vp check` needs.
       - run: vp check
-      - run: vp test
+      # The tests send requests to the built Worker, so build first.
       - run: vp build
+      - run: vp test
